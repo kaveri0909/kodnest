@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movie Details - Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="details-page">
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <h1 class="logo">NETFLIX</h1>
+      <button onclick="goHome()" class="nav-btn">Home</button>
+      <button onclick="goWatchlist()" class="nav-btn">My List</button>
+    </div>
+    <div class="navbar-right">
+      <button id="darkModeToggle" onclick="toggleDarkMode()" class="dark-mode-btn">🌙</button>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="details-hero">
+    <img id="detailsHeroImg" src="" alt="Movie">
+    <div class="details-hero-gradient"></div>
+  </div>
+
+  <div class="details-content">
+    <div class="details-main">
+      <img id="detailsPoster" src="" alt="Poster" class="details-poster">
+      
+      <div class="details-info">
+        <h1 id="detailsTitle"></h1>
+        
+        <div class="details-meta">
+          <span class="rating">⭐ <span id="detailsRating"></span>/10</span>
+          <span class="year" id="detailsYear"></span>
+          <span class="genre" id="detailsGenre"></span>
+          <span class="runtime" id="detailsRuntime"></span>
+        </div>
+
+        <div class="details-description">
+          <h3>Plot</h3>
+          <p id="detailsPlot"></p>
+          
+          <h3>Cast</h3>
+          <p id="detailsActors"></p>
+          
+          <h3>Director</h3>
+          <p id="detailsDirector"></p>
+        </div>
+
+        <div class="details-buttons">
+          <button class="btn-hero red" onclick="playTrailerDetails()">▶ Watch Trailer</button>
+          <button id="watchlistBtnDetails" class="btn-hero" onclick="toggleWatchlistFromDetails()">+ Add to Watchlist</button>
+          <button class="btn-hero" onclick="goHome()">← Back to Home</button>
+        </div>
+
+        <div id="watchlistStatus" class="watchlist-status"></div>
+      </div>
+    </div>
+
+    <div class="details-additional">
+      <h3>More Information</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Writer(s)</label>
+          <p id="detailsWriter"></p>
+        </div>
+        <div class="info-item">
+          <label>Production</label>
+          <p id="detailsProduction"></p>
+        </div>
+        <div class="info-item">
+          <label>Awards</label>
+          <p id="detailsAwards"></p>
+        </div>
+        <div class="info-item">
+          <label>IMDb ID</label>
+          <p id="detailsImdbId"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trailer Modal -->
+  <div id="trailerModal" class="modal">
+    <div class="modal-trailer-content">
+      <span class="close" onclick="closeTrailerModal()">&times;</span>
+      <div id="trailerContainer"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadMovieDetails);
+  </script>
+</body>
+</html>

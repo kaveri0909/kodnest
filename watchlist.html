@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard - Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <h1 class="logo">NETFLIX</h1>
+      <button onclick="goHome()" class="nav-btn">Home</button>
+    </div>
+    <div class="navbar-right">
+      <button id="darkModeToggle" onclick="toggleDarkMode()" class="dark-mode-btn">🌙</button>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <h1>📊 Admin Dashboard</h1>
+
+    <div class="admin-grid">
+      <!-- Stats Cards -->
+      <div class="stat-card">
+        <h3>Total Searches</h3>
+        <p id="totalSearches" class="stat-value">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Watchlist Items</h3>
+        <p id="watchlistCount" class="stat-value">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Unique Movies</h3>
+        <p id="uniqueMovies" class="stat-value">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Most Searched</h3>
+        <p id="mostSearched" class="stat-value">-</p>
+      </div>
+    </div>
+
+    <div class="admin-sections">
+      <!-- Search History -->
+      <div class="admin-section">
+        <h2>🔍 Search History</h2>
+        <div class="controls">
+          <button onclick="clearSearchHistory()" class="btn red">Clear History</button>
+          <button onclick="exportSearchHistory()" class="btn">📥 Export</button>
+        </div>
+        <div id="searchHistoryContainer" class="history-table">
+          <p>No search history yet</p>
+        </div>
+      </div>
+
+      <!-- Watchlist Management -->
+      <div class="admin-section">
+        <h2>📽️ Watchlist Management</h2>
+        <div class="controls">
+          <button onclick="clearWatchlist()" class="btn red">Clear All</button>
+          <button onclick="exportWatchlist()" class="btn">📥 Export</button>
+        </div>
+        <div id="watchlistContainer" class="history-table">
+          <p>No items in watchlist</p>
+        </div>
+      </div>
+
+      <!-- User Info -->
+      <div class="admin-section">
+        <h2>👤 User Information</h2>
+        <div class="user-info">
+          <p><strong>Email:</strong> <span id="userEmail"></span></p>
+          <p><strong>Last Login:</strong> <span id="lastLogin"></span></p>
+          <p><strong>Dark Mode:</strong> <span id="darkModeStatus"></span></p>
+          <p><strong>Session Duration:</strong> <span id="sessionDuration"></span></p>
+        </div>
+      </div>
+
+      <!-- System Info -->
+      <div class="admin-section">
+        <h2>⚙️ System Information</h2>
+        <div class="system-info">
+          <p><strong>Storage Used:</strong> <span id="storageUsed"></span></p>
+          <p><strong>Browser:</strong> <span id="browserInfo"></span></p>
+          <p><strong>API Status:</strong> <span id="apiStatus">🟢 Online</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initAdminDash);
+  </script>
+</body>
+</html>

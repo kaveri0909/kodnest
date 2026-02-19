@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Netflix Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <h1 class="logo">NETFLIX</h1>
+      <button onclick="goHome()" class="nav-btn">Home</button>
+      <button onclick="goWatchlist()" class="nav-btn">My List</button>
+      <button onclick="openAdminDash()" class="nav-btn">Admin</button>
+    </div>
+    
+    <div class="navbar-right">
+      <div class="search-bar-inline">
+        <input type="text" id="searchInput" placeholder="Search movies..." onkeypress="handleSearchEnter(event)">
+        <button onclick="searchMovies()" class="btn-search">🔍</button>
+      </div>
+      <button id="darkModeToggle" onclick="toggleDarkMode()" class="dark-mode-btn">🌙</button>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <div id="heroBanner" class="hero-banner">
+    <img id="heroImg" src="" alt="Featured Movie">
+    <div class="hero-content">
+      <h1 id="heroTitle"></h1>
+      <p id="heroPlot"></p>
+      <div class="hero-buttons">
+        <button id="heroPlayBtn" onclick="playTrailer()" class="btn-hero red">▶ Play Trailer</button>
+        <button id="heroDetailsBtn" onclick="heroDetails()" class="btn-hero">ℹ More Info</button>
+      </div>
+    </div>
+    <div class="hero-gradient"></div>
+  </div>
+
+  <!-- Movie Rows -->
+  <div class="content">
+    <div class="movie-section">
+      <h2>Trending Now</h2>
+      <div id="trendingRow" class="movie-row"></div>
+    </div>
+
+    <div class="movie-section">
+      <h2>Top Rated</h2>
+      <div id="topRatedRow" class="movie-row"></div>
+    </div>
+
+    <div class="movie-section">
+      <h2>Popular</h2>
+      <div id="popularRow" class="movie-row"></div>
+    </div>
+
+    <div id="searchResults" class="search-results hidden">
+      <h2>Search Results</h2>
+      <div id="searchMoviesContainer" class="movie-container"></div>
+      <button onclick="clearSearch()" class="btn red" style="margin: 20px; padding: 10px 20px;">Clear Search</button>
+    </div>
+  </div>
+
+  <!-- Movie Details Modal -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div class="modal-body">
+        <img id="modalPoster" src="" alt="Movie Poster">
+        <div class="modal-details">
+          <h2 id="modalTitle"></h2>
+          <div class="rating-section">
+            <span class="imdb-rating">⭐ <span id="modalRating"></span></span>
+            <span id="modalType" class="movie-type"></span>
+          </div>
+          <p id="modalPlot"></p>
+          <p><strong>Actors:</strong> <span id="modalActors"></span></p>
+          <p><strong>Director:</strong> <span id="modalDirector"></span></p>
+          <p><strong>Runtime:</strong> <span id="modalRuntime"></span></p>
+          <p><strong>Genre:</strong> <span id="modalGenre"></span></p>
+          <div class="modal-buttons">
+            <button id="watchlistBtn" onclick="toggleWatchlist()" class="btn red">+ Add to Watchlist</button>
+            <button onclick="playTrailerFromModal()" class="btn">▶ Watch Trailer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trailer Modal -->
+  <div id="trailerModal" class="modal">
+    <div class="modal-trailer-content">
+      <span class="close" onclick="closeTrailerModal()">&times;</span>
+      <div id="trailerContainer"></div>
+    </div>
+  </div>
+
+  <!-- Skeleton Loader -->
+  <div id="skeletonLoader" class="skeleton-container">
+    <div class="skeleton-row">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initHomePage);
+  </script>
+</body>
+</html>
